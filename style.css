@@ -193,6 +193,9 @@ body.menu-open .menu-btn i:last-child{bottom:6px;transform:rotate(-45deg)}
   body.menu-open .nav{transform:none}
   body.menu-open .hd{mix-blend-mode:normal}
   .menu-btn{display:block;z-index:2}
+  .hero-count{display:none}
+  .hero-cap{flex-direction:column;align-items:flex-start;gap:2px}
+  .nav{pointer-events:auto}
   .mosaic>*{grid-column:span 12!important;aspect-ratio:4/3!important}
   .tile .cap{opacity:1;transform:none}
   .grid{grid-template-columns:1fr 1fr}
