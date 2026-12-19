@@ -63,8 +63,13 @@ function renderProject(id){
   $('#pjHero').innerHTML = `<img src="${img(p.cover)}" alt="${p.title}"><div class="t"><small>${String(i+1).padStart(2,'0')} / ${p.catEn}</small><h1>${p.title}</h1></div>`;
   const facts = [['Year',p.year],['Result',p.result],...(p.facts||[])];
   $('#pjInfo').innerHTML = `<p class="lead rv">${p.lead}</p><dl class="rv">${facts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-  gal = p.gallery.map(g=>g.f);
-  $('#pjGallery').innerHTML = p.gallery.map((g,k)=>`<figure class="${g.w?'w':''} rv" data-k="${k}"><img src="${img(g.f, g.w?'':'m')}" alt="${g.c||''}" loading="lazy">${g.c?`<figcaption>${g.c}</figcaption>`:''}</figure>`).join('');
+  const items = p.gallery.filter(g=>g.f!==p.cover).map(g=>({...g}));
+  if(items.length) items[0].w = true;
+  let run = [];
+  const fix = ()=>{ if(run.length%2) run[run.length-1].w = true; run = []; };
+  items.forEach(g=>{ if(g.w) fix(); else run.push(g); }); fix();
+  gal = items.map(g=>g.f);
+  $('#pjGallery').innerHTML = items.map((g,k)=>`<figure class="${g.w?'w':''} rv" data-k="${k}"><img src="${img(g.f, g.w?'':'m')}" alt="${g.c||''}" loading="lazy">${g.c?`<figcaption>${g.c}</figcaption>`:''}</figure>`).join('');
   $('#pjNav').innerHTML = [[prev,'Previous'],[next,'Next']].map(([q,l])=>`<a href="#/works/${q.id}"><img src="${img(q.cover,'m')}" alt="" loading="lazy"><span><small>${l}</small><b>${q.title}</b></span></a>`).join('');
 }
 $('#pjGallery').addEventListener('click',e=>{const f=e.target.closest('figure'); if(f) openLb(+f.dataset.k);});
